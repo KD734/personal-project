@@ -1,0 +1,74 @@
+/* Learning workspace — editorial paper, orange markers, quiet black controls. */
+:root {
+  --bg-primary: #fff;
+  --bg-main: #fbfaf7;
+  --bg-sidebar: #f7f4ee;
+  --bg-hover: #efe9dd;
+  --bg-input: #fff;
+  --bg-code: #f4f1ea;
+  --text-primary: #14110d;
+  --text-secondary: #3a352d;
+  --text-muted: #6b6458;
+  --text-placeholder: #9a9284;
+  --border-color: #ddd8cc;
+  --border-strong: #c4bcaa;
+  --accent-color: #fa9000;
+  --accent-hover: #dc7d00;
+  --accent-light: rgba(250, 144, 0, .09);
+  --success-color: #27613b;
+  --error-color: #c31833;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 10px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: Roboto, "PingFang SC", "Microsoft YaHei", Arial, sans-serif; font-size: 14px; line-height: 1.55; color: var(--text-primary); background: var(--bg-main); -webkit-font-smoothing: antialiased; }
+#app { height: 100%; }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", SimSun, Georgia, serif; }
+button, input, textarea, select { font: inherit; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+::selection { background: rgba(250, 144, 0, .22); color: #000; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border: 2px solid #fff; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+.tabular { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--text-muted); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow::before { content: ''; width: 6px; height: 22px; background: var(--accent-color); flex: 0 0 auto; }
+.page-header { margin-bottom: 24px !important; }
+.page-header h1, .page-header h2 { margin: 9px 0 0 !important; font-size: clamp(25px, 3vw, 32px) !important; line-height: 1.2; font-weight: 700; }
+.page-header h2::before { display: none !important; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+button:active:not(:disabled) { transform: translateY(1px); }
+.page-enter-active { transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.page-leave-active { transition: opacity 100ms ease; }
+.page-enter-from { opacity: 0; transform: translateY(4px); }
+.page-leave-to { opacity: 0; }
+
+/* Shared controls and flat editorial surfaces */
+.filter-bar button, .action-btn, .retry-btn, .close-practice-btn { min-height: 36px; padding: 7px 15px !important; border: 1px solid var(--text-primary) !important; border-radius: 999px !important; background: #fff !important; color: var(--text-primary) !important; font-size: 13px !important; transition: background .15s, color .15s, border-color .15s; }
+.filter-bar button.active, .action-btn.start, .retry-btn, .close-practice-btn { background: #000 !important; border-color: #000 !important; color: #fff !important; }
+.filter-bar button:hover, .action-btn:hover, .retry-btn:hover, .close-practice-btn:hover { background: var(--bg-hover) !important; color: #000 !important; }
+.filter-bar button.active:hover, .action-btn.start:hover, .retry-btn:hover, .close-practice-btn:hover { background: #333 !important; color: #fff !important; }
+.topic-row { border-radius: 4px !important; box-shadow: none !important; }
+.resource-card, .topic-row { border-width: 0 0 1px !important; padding: 16px 4px !important; margin: 0 !important; }
+.topic-row:hover { transform: none !important; border-color: var(--border-strong) !important; background: #faf8f2; }
+.progress-overview, .summary-card, .dim-eval-card, .adjustments-card { background: #fff !important; border-color: var(--border-color) !important; }
+.progress-bar { background: var(--accent-color) !important; }
+.resource-card .card-title, .topic-name { font-weight: 700 !important; }
+.modal-container, .practice-modal { border-radius: 4px !important; box-shadow: 0 12px 36px rgba(0,0,0,.18) !important; }
+.empty-state { border: none; }
+
+/* mermaid 渲染成功/失败都会用 body 下的 div#d<id> 作为临时容器，
+   不能全局隐藏它，否则 SVG 会被量成 0×0；错误节点由组件在失败时精确移除 */
+@media (max-width: 768px) {
+  html { font-size: 13px; }
+  .page-header { margin-bottom: 18px !important; }
+  .resource-grid { grid-template-columns: 1fr !important; }
+  .topic-row { align-items: flex-start !important; flex-wrap: wrap; }
+}

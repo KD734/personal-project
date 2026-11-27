@@ -1,0 +1,24 @@
+# 环境变量
+.env
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+# 数据
+data/
+*.db
+# IDE
+.vscode/
+.idea/
+# Claude Code 本地设置（含本机绝对路径，不共享）
+.claude/settings.local.json
+# Node
+node_modules/
+frontend/dist/
+# 缓存
+.npm-cache/
+.pip-cache/
+.tmp/
+.tmp*/
