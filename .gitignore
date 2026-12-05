@@ -20,5 +20,6 @@ frontend/dist/
 # 缓存
 .npm-cache/
 .pip-cache/
+.pytest_cache/
 .tmp/
 .tmp*/

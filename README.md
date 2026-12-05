@@ -104,6 +104,17 @@ docs/
 
 ![思维导图](docs/images/mindmap.png)
 
+## 测试
+
+后端单元测试使用 pytest，目前覆盖文本清洗的 5 个边界用例：
+
+```bash
+cd backend
+.venv/Scripts/python.exe -m pytest -q
+```
+
+在 VS Code 里：左侧「测试」图标 → 选择 pytest → 解释器选 `backend/.venv/Scripts/python.exe` → Run All Tests。
+
 ## 文档
 
 - `系统架构文档.md`：系统分层、路由、SSE、数据表
